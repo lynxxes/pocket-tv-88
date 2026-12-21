@@ -1,0 +1,585 @@
+/* ==========================================================================
+   POCKET-TV 88 — CHASSIS (14) & SCREEN PHOSPHOR/GLASS (13) THEMES
+   ========================================================================== */
+
+:root {
+  /* Default Chassis: Classic Watchman Slate Gray */
+  --chassis-bg-top: #505660;
+  --chassis-bg-mid: #3e444d;
+  --chassis-bg-bot: #2c3139;
+  --chassis-edge-hi: rgba(255, 255, 255, 0.22);
+  --chassis-edge-lo: rgba(0, 0, 0, 0.58);
+  --chassis-border: #20242a;
+  --chassis-silk: #d9dfe6;
+  --chassis-silk-muted: #98a2b0;
+  --chassis-accent: #e0533c;
+  --chassis-trim-hi: #b9c1cc;
+  --chassis-trim-lo: #6b7380;
+  --trim-text: #14171c;
+  --latch-text: rgba(236, 242, 248, 0.84);
+  --bezel-outer-bg: #23272e;
+  --bezel-inner-bg: #121519;
+  --deck-well-bg: rgba(15, 18, 22, 0.34);
+  --btn-bg-top: #373c45;
+  --btn-bg-bot: #23272e;
+  --btn-text: #dde3ea;
+  --dial-face-hi: #59606c;
+  --dial-face-lo: #2b3038;
+  --dial-notch: #f05a40;
+  --pcb-opacity: 0;
+  --shell-alpha: 1;
+
+  /* Default Screen & Backlight: Natural Color CRT */
+  --crt-filter: contrast(1.06) saturate(1.08) brightness(1.0);
+  --crt-tint-bg: transparent;
+  --crt-tint-blend: normal;
+  --crt-scanline-opacity: 0.28;
+  --crt-scanline-size: 3px;
+  --crt-grille-opacity: 0.08;
+  --crt-vignette-strength: 0.58;
+  --osd-color: #63ff85;
+  --osd-shadow: rgba(99, 255, 133, 0.65);
+
+  /* LCD Strip Backlight (adapts to Screen Theme) */
+  --lcd-bg-on: linear-gradient(180deg, #9db487 0%, #869f70 100%);
+  --lcd-bg-off: linear-gradient(180deg, #4b5547 0%, #3d463a 100%);
+  --lcd-ink-on: #192616;
+  --lcd-ink-off: rgba(25, 38, 22, 0.22);
+  --lcd-glow: rgba(154, 210, 118, 0.34);
+}
+
+/* ==========================================================================
+   14 HARDWARE CHASSIS THEMES
+   ========================================================================== */
+
+/* 1. Classic Watchman Slate Gray */
+body[data-chassis="watchman-slate"] {
+  --chassis-bg-top: #505660;
+  --chassis-bg-mid: #3e444d;
+  --chassis-bg-bot: #2c3139;
+  --chassis-silk: #dce2e9;
+  --chassis-silk-muted: #98a2b0;
+  --chassis-accent: #e0533c;
+  --bezel-outer-bg: #23272e;
+  --btn-bg-top: #373c45;
+  --btn-bg-bot: #23272e;
+  --btn-text: #dde3ea;
+  --dial-face-hi: #5c6470;
+  --dial-face-lo: #2b3038;
+  --dial-notch: #f05a40;
+}
+
+/* 2. Smoked Transparent 90s Purple */
+body[data-chassis="atomic-purple"] {
+  --chassis-bg-top: #584377;
+  --chassis-bg-mid: #3c2b59;
+  --chassis-bg-bot: #261a3d;
+  --chassis-edge-hi: rgba(226, 200, 255, 0.32);
+  --chassis-border: #1b112c;
+  --chassis-silk: #e8def8;
+  --chassis-silk-muted: #b5a1d9;
+  --chassis-accent: #c968ff;
+  --chassis-trim-hi: #a993cc;
+  --chassis-trim-lo: #5b487d;
+  --bezel-outer-bg: #1e152e;
+  --deck-well-bg: rgba(19, 10, 34, 0.42);
+  --btn-bg-top: #4b396b;
+  --btn-bg-bot: #2a1d42;
+  --btn-text: #f0e8ff;
+  --dial-face-hi: #644d8a;
+  --dial-face-lo: #2e2047;
+  --dial-notch: #ff79c6;
+  --pcb-opacity: 0.28;
+}
+
+/* 3. Industrial Safety Yellow (Sony Sports style) */
+body[data-chassis="safety-yellow"] {
+  --chassis-bg-top: #f2c82b;
+  --chassis-bg-mid: #dfb117;
+  --chassis-bg-bot: #bd900c;
+  --chassis-edge-hi: rgba(255, 248, 204, 0.55);
+  --chassis-edge-lo: rgba(58, 41, 0, 0.55);
+  --chassis-border: #5a4405;
+  --chassis-silk: #1a1b1f;
+  --chassis-silk-muted: #423c26;
+  --chassis-accent: #d9381e;
+  --chassis-trim-hi: #3a3e46;
+  --chassis-trim-lo: #1b1e24;
+  --trim-text: #e6ebf2;
+  --bezel-outer-bg: #202328;
+  --deck-well-bg: rgba(34, 29, 14, 0.16);
+  --btn-bg-top: #343840;
+  --btn-bg-bot: #1f2228;
+  --btn-text: #f2f4f7;
+  --dial-face-hi: #3e434d;
+  --dial-face-lo: #1d2026;
+  --dial-notch: #ffd22e;
+}
+
+/* 4. Matte Cream / Beige (1984) */
+body[data-chassis="cream-1984"] {
+  --chassis-bg-top: #dfd8c8;
+  --chassis-bg-mid: #cdc5b3;
+  --chassis-bg-bot: #b5ac98;
+  --chassis-edge-hi: rgba(255, 253, 245, 0.68);
+  --chassis-edge-lo: rgba(65, 57, 42, 0.45);
+  --chassis-border: #78705f;
+  --chassis-silk: #2f2c27;
+  --chassis-silk-muted: #615a4d;
+  --chassis-accent: #c9462a;
+  --chassis-trim-hi: #948b7a;
+  --chassis-trim-lo: #635c4f;
+  --bezel-outer-bg: #36332e;
+  --deck-well-bg: rgba(74, 67, 54, 0.14);
+  --btn-bg-top: #8f8878;
+  --btn-bg-bot: #6d6658;
+  --btn-text: #fbf8f0;
+  --dial-face-hi: #a19988;
+  --dial-face-lo: #6c6556;
+  --dial-notch: #d44224;
+}
+
+/* 5. Brushed Titanium */
+body[data-chassis="brushed-titanium"] {
+  --chassis-bg-top: #a7b0ba;
+  --chassis-bg-mid: #88929e;
+  --chassis-bg-bot: #66707c;
+  --chassis-edge-hi: rgba(255, 255, 255, 0.56);
+  --chassis-edge-lo: rgba(15, 20, 28, 0.52);
+  --chassis-border: #434b54;
+  --chassis-silk: #181d24;
+  --chassis-silk-muted: #39424d;
+  --chassis-accent: #0077cc;
+  --chassis-trim-hi: #d8e0e8;
+  --chassis-trim-lo: #6a7480;
+  --bezel-outer-bg: #232830;
+  --deck-well-bg: rgba(22, 28, 36, 0.16);
+  --btn-bg-top: #4b545f;
+  --btn-bg-bot: #2f363e;
+  --btn-text: #eef3f8;
+  --dial-face-hi: #c4cdd6;
+  --dial-face-lo: #6f7883;
+  --dial-notch: #e3482b;
+}
+
+/* 6. Stealth Matte Black */
+body[data-chassis="stealth-black"] {
+  --chassis-bg-top: #26282d;
+  --chassis-bg-mid: #1a1c20;
+  --chassis-bg-bot: #111215;
+  --chassis-edge-hi: rgba(255, 255, 255, 0.13);
+  --chassis-edge-lo: rgba(0, 0, 0, 0.85);
+  --chassis-border: #0a0b0d;
+  --chassis-silk: #c5cbd4;
+  --chassis-silk-muted: #707782;
+  --chassis-accent: #ff453a;
+  --chassis-trim-hi: #484d56;
+  --chassis-trim-lo: #23262c;
+  --trim-text: #dbe2eb;
+  --bezel-outer-bg: #101114;
+  --deck-well-bg: rgba(0, 0, 0, 0.44);
+  --btn-bg-top: #282b31;
+  --btn-bg-bot: #17191d;
+  --btn-text: #ced4dc;
+  --dial-face-hi: #343840;
+  --dial-face-lo: #16181c;
+  --dial-notch: #ff453a;
+}
+
+/* 7. Seafoam Pastel */
+body[data-chassis="seafoam-pastel"] {
+  --chassis-bg-top: #99d2c4;
+  --chassis-bg-mid: #7fbdb0;
+  --chassis-bg-bot: #629f93;
+  --chassis-edge-hi: rgba(235, 255, 250, 0.6);
+  --chassis-edge-lo: rgba(22, 54, 48, 0.45);
+  --chassis-border: #406e65;
+  --chassis-silk: #17332e;
+  --chassis-silk-muted: #325951;
+  --chassis-accent: #e45c4b;
+  --chassis-trim-hi: #d4eee7;
+  --chassis-trim-lo: #5b8f84;
+  --bezel-outer-bg: #263835;
+  --deck-well-bg: rgba(25, 58, 52, 0.14);
+  --btn-bg-top: #3e6059;
+  --btn-bg-bot: #27403b;
+  --btn-text: #eaf9f5;
+  --dial-face-hi: #e2f0ec;
+  --dial-face-lo: #9dbab2;
+  --dial-notch: #e45c4b;
+}
+
+/* 8. Transparent Ice Blue */
+body[data-chassis="ice-blue"] {
+  --chassis-bg-top: #4b89b8;
+  --chassis-bg-mid: #316996;
+  --chassis-bg-bot: #1f4a70;
+  --chassis-edge-hi: rgba(200, 238, 255, 0.42);
+  --chassis-edge-lo: rgba(8, 24, 42, 0.65);
+  --chassis-border: #13324f;
+  --chassis-silk: #e4f4ff;
+  --chassis-silk-muted: #a6d0f0;
+  --chassis-accent: #52d1ff;
+  --chassis-trim-hi: #9fd2f5;
+  --chassis-trim-lo: #3c6f99;
+  --bezel-outer-bg: #142a40;
+  --deck-well-bg: rgba(11, 29, 48, 0.38);
+  --btn-bg-top: #356791;
+  --btn-bg-bot: #1d4263;
+  --btn-text: #eaf6ff;
+  --dial-face-hi: #5695c4;
+  --dial-face-lo: #234f75;
+  --dial-notch: #7ee3ff;
+  --pcb-opacity: 0.26;
+}
+
+/* 9. Burnt Orange Retro */
+body[data-chassis="burnt-orange"] {
+  --chassis-bg-top: #d65f2a;
+  --chassis-bg-mid: #b94b1c;
+  --chassis-bg-bot: #913610;
+  --chassis-edge-hi: rgba(255, 206, 178, 0.42);
+  --chassis-edge-lo: rgba(54, 17, 4, 0.62);
+  --chassis-border: #592008;
+  --chassis-silk: #fff1e6;
+  --chassis-silk-muted: #f2c3a7;
+  --chassis-accent: #ffd166;
+  --chassis-trim-hi: #423732;
+  --chassis-trim-lo: #241d1a;
+  --trim-text: #f5e6dc;
+  --bezel-outer-bg: #261d19;
+  --deck-well-bg: rgba(45, 16, 5, 0.28);
+  --btn-bg-top: #3b302b;
+  --btn-bg-bot: #241c19;
+  --btn-text: #f7ece4;
+  --dial-face-hi: #4a3d37;
+  --dial-face-lo: #241c19;
+  --dial-notch: #ff9c59;
+}
+
+/* 10. Olive Drab Field Unit */
+body[data-chassis="olive-field"] {
+  --chassis-bg-top: #5e6647;
+  --chassis-bg-mid: #4a5237;
+  --chassis-bg-bot: #363c27;
+  --chassis-edge-hi: rgba(218, 226, 186, 0.25);
+  --chassis-edge-lo: rgba(16, 20, 10, 0.65);
+  --chassis-border: #24291a;
+  --chassis-silk: #e4e5cf;
+  --chassis-silk-muted: #b0b597;
+  --chassis-accent: #e09f3e;
+  --chassis-trim-hi: #8a9171;
+  --chassis-trim-lo: #4c523b;
+  --bezel-outer-bg: #23261b;
+  --deck-well-bg: rgba(20, 24, 13, 0.34);
+  --btn-bg-top: #3f4531;
+  --btn-bg-bot: #292d1f;
+  --btn-text: #e8e9d6;
+  --dial-face-hi: #596045;
+  --dial-face-lo: #2e3322;
+  --dial-notch: #f0a83c;
+}
+
+/* 11. Burgundy Velvet */
+body[data-chassis="burgundy-velvet"] {
+  --chassis-bg-top: #742c3c;
+  --chassis-bg-mid: #5b202e;
+  --chassis-bg-bot: #40141f;
+  --chassis-edge-hi: rgba(255, 198, 210, 0.26);
+  --chassis-edge-lo: rgba(24, 4, 10, 0.7);
+  --chassis-border: #2b0c14;
+  --chassis-silk: #f5e2e6;
+  --chassis-silk-muted: #cfa4ae;
+  --chassis-accent: #e6b86a;
+  --chassis-trim-hi: #c9a675;
+  --chassis-trim-lo: #785d39;
+  --bezel-outer-bg: #241016;
+  --deck-well-bg: rgba(28, 7, 13, 0.36);
+  --btn-bg-top: #4d222d;
+  --btn-bg-bot: #30121a;
+  --btn-text: #fae8ec;
+  --dial-face-hi: #69303e;
+  --dial-face-lo: #33131c;
+  --dial-notch: #f2c879;
+}
+
+/* 12. CRT Terminal Charcoal */
+body[data-chassis="terminal-charcoal"] {
+  --chassis-bg-top: #3a3f42;
+  --chassis-bg-mid: #2b3033;
+  --chassis-bg-bot: #1e2224;
+  --chassis-edge-hi: rgba(210, 232, 224, 0.18);
+  --chassis-edge-lo: rgba(0, 0, 0, 0.72);
+  --chassis-border: #131618;
+  --chassis-silk: #c7e6d7;
+  --chassis-silk-muted: #7c9489;
+  --chassis-accent: #38e07b;
+  --chassis-trim-hi: #6d787d;
+  --chassis-trim-lo: #3a4044;
+  --bezel-outer-bg: #171a1c;
+  --deck-well-bg: rgba(8, 12, 13, 0.42);
+  --btn-bg-top: #32383b;
+  --btn-bg-bot: #1f2326;
+  --btn-text: #d3ede0;
+  --dial-face-hi: #484f54;
+  --dial-face-lo: #212629;
+  --dial-notch: #38e07b;
+}
+
+/* 13. Tokyo Arcade Cream & Maroon */
+body[data-chassis="famicom-maroon"] {
+  --chassis-bg-top: #ece5d5;
+  --chassis-bg-mid: #dcd3bf;
+  --chassis-bg-bot: #8a2330;
+  --chassis-edge-hi: rgba(255, 252, 240, 0.65);
+  --chassis-edge-lo: rgba(56, 12, 18, 0.55);
+  --chassis-border: #59141d;
+  --chassis-silk: #2e1d20;
+  --chassis-silk-muted: #6e454b;
+  --chassis-accent: #c92a3e;
+  --chassis-trim-hi: #d8b56c;
+  --chassis-trim-lo: #8d6d30;
+  --bezel-outer-bg: #6b1a25;
+  --deck-well-bg: rgba(84, 16, 26, 0.18);
+  --btn-bg-top: #8f2230;
+  --btn-bg-bot: #5e131d;
+  --btn-text: #f9eed4;
+  --dial-face-hi: #d6b267;
+  --dial-face-lo: #8b6c2f;
+  --dial-notch: #5e131d;
+}
+
+/* 14. Hi-Fi Champagne Gold */
+body[data-chassis="champagne-gold"] {
+  --chassis-bg-top: #cfc09f;
+  --chassis-bg-mid: #b5a480;
+  --chassis-bg-bot: #948361;
+  --chassis-edge-hi: rgba(255, 249, 232, 0.6);
+  --chassis-edge-lo: rgba(52, 43, 24, 0.5);
+  --chassis-border: #66583d;
+  --chassis-silk: #262015;
+  --chassis-silk-muted: #544933;
+  --chassis-accent: #b83b24;
+  --chassis-trim-hi: #e8dcc0;
+  --chassis-trim-lo: #877755;
+  --bezel-outer-bg: #29241c;
+  --deck-well-bg: rgba(48, 39, 22, 0.16);
+  --btn-bg-top: #524735;
+  --btn-bg-bot: #332c20;
+  --btn-text: #f5ecda;
+  --dial-face-hi: #dfd1b2;
+  --dial-face-lo: #8c7b5a;
+  --dial-notch: #b83b24;
+}
+
+/* ==========================================================================
+   13 SCREEN PHOSPHOR / GLASS THEMES (Independent from Chassis)
+   ========================================================================== */
+
+/* 1. Natural Color CRT */
+body[data-screen="natural-crt"] {
+  --crt-filter: contrast(1.06) saturate(1.08) brightness(1.0);
+  --crt-tint-bg: transparent;
+  --crt-tint-blend: normal;
+  --crt-scanline-opacity: 0.28;
+  --crt-scanline-size: 3px;
+  --crt-grille-opacity: 0.08;
+  --crt-vignette-strength: 0.56;
+  --osd-color: #63ff85;
+  --osd-shadow: rgba(99, 255, 133, 0.65);
+  --lcd-bg-on: linear-gradient(180deg, #a2ba8d 0%, #8aa474 100%);
+  --lcd-ink-on: #192616;
+  --lcd-glow: rgba(154, 210, 118, 0.34);
+}
+
+/* 2. Monochrome B&W */
+body[data-screen="monochrome-bw"] {
+  --crt-filter: grayscale(1) contrast(1.24) brightness(1.02);
+  --crt-tint-bg: rgba(215, 228, 240, 0.06);
+  --crt-tint-blend: screen;
+  --crt-scanline-opacity: 0.34;
+  --crt-scanline-size: 3px;
+  --crt-grille-opacity: 0.04;
+  --crt-vignette-strength: 0.64;
+  --osd-color: #f0f5fa;
+  --osd-shadow: rgba(240, 245, 250, 0.6);
+  --lcd-bg-on: linear-gradient(180deg, #b8c2c7 0%, #9ca7ad 100%);
+  --lcd-ink-on: #182024;
+  --lcd-glow: rgba(196, 210, 218, 0.36);
+}
+
+/* 3. Classic P31 Green Phosphor */
+body[data-screen="p31-green"] {
+  --crt-filter: grayscale(1) sepia(1) hue-rotate(74deg) saturate(3.2) contrast(1.26) brightness(0.96);
+  --crt-tint-bg: rgba(34, 255, 102, 0.14);
+  --crt-tint-blend: screen;
+  --crt-scanline-opacity: 0.42;
+  --crt-scanline-size: 3px;
+  --crt-grille-opacity: 0.1;
+  --crt-vignette-strength: 0.68;
+  --osd-color: #55ff7c;
+  --osd-shadow: rgba(56, 255, 106, 0.8);
+  --lcd-bg-on: linear-gradient(180deg, #6de384 0%, #4ec267 100%);
+  --lcd-ink-on: #09240f;
+  --lcd-glow: rgba(78, 232, 112, 0.48);
+}
+
+/* 4. Amber Monitor */
+body[data-screen="amber-monitor"] {
+  --crt-filter: grayscale(1) sepia(1) hue-rotate(-14deg) saturate(4.2) contrast(1.22) brightness(0.95);
+  --crt-tint-bg: rgba(255, 166, 30, 0.14);
+  --crt-tint-blend: screen;
+  --crt-scanline-opacity: 0.4;
+  --crt-scanline-size: 3px;
+  --crt-grille-opacity: 0.08;
+  --crt-vignette-strength: 0.66;
+  --osd-color: #ffbe4d;
+  --osd-shadow: rgba(255, 178, 46, 0.78);
+  --lcd-bg-on: linear-gradient(180deg, #e5aa4e 0%, #c98d32 100%);
+  --lcd-ink-on: #291804;
+  --lcd-glow: rgba(242, 169, 54, 0.46);
+}
+
+/* 5. Cool Blue-White LCD */
+body[data-screen="cool-lcd"] {
+  --crt-filter: saturate(0.84) contrast(1.08) hue-rotate(8deg) brightness(1.05);
+  --crt-tint-bg: rgba(120, 195, 255, 0.12);
+  --crt-tint-blend: soft-light;
+  --crt-scanline-opacity: 0.18;
+  --crt-scanline-size: 2px;
+  --crt-grille-opacity: 0.14;
+  --crt-vignette-strength: 0.44;
+  --osd-color: #8be6ff;
+  --osd-shadow: rgba(120, 225, 255, 0.7);
+  --lcd-bg-on: linear-gradient(180deg, #8fd3ee 0%, #6eb8d6 100%);
+  --lcd-ink-on: #0c2433;
+  --lcd-glow: rgba(122, 210, 245, 0.46);
+}
+
+/* 6. Sepia Archive */
+body[data-screen="sepia-archive"] {
+  --crt-filter: sepia(0.85) contrast(1.12) brightness(0.95) saturate(0.9);
+  --crt-tint-bg: rgba(168, 120, 68, 0.12);
+  --crt-tint-blend: multiply;
+  --crt-scanline-opacity: 0.32;
+  --crt-scanline-size: 3px;
+  --crt-grille-opacity: 0.05;
+  --crt-vignette-strength: 0.72;
+  --osd-color: #f7dba7;
+  --osd-shadow: rgba(240, 200, 130, 0.65);
+  --lcd-bg-on: linear-gradient(180deg, #cbb692 0%, #b39b74 100%);
+  --lcd-ink-on: #292013;
+  --lcd-glow: rgba(208, 180, 132, 0.36);
+}
+
+/* 7. Heavy Scanline Arcade */
+body[data-screen="arcade-scanline"] {
+  --crt-filter: contrast(1.22) saturate(1.32) brightness(1.02);
+  --crt-tint-bg: rgba(20, 10, 35, 0.06);
+  --crt-tint-blend: screen;
+  --crt-scanline-opacity: 0.56;
+  --crt-scanline-size: 4px;
+  --crt-grille-opacity: 0.22;
+  --crt-vignette-strength: 0.66;
+  --osd-color: #ffea54;
+  --osd-shadow: rgba(255, 234, 84, 0.75);
+  --lcd-bg-on: linear-gradient(180deg, #b5d472 0%, #94b551 100%);
+  --lcd-ink-on: #19260a;
+  --lcd-glow: rgba(176, 218, 86, 0.4);
+}
+
+/* 8. Sharp Trinitron Aperture Grille */
+body[data-screen="trinitron-grille"] {
+  --crt-filter: contrast(1.16) saturate(1.2) brightness(1.04);
+  --crt-tint-bg: transparent;
+  --crt-tint-blend: normal;
+  --crt-scanline-opacity: 0.26;
+  --crt-scanline-size: 3px;
+  --crt-grille-opacity: 0.34;
+  --crt-vignette-strength: 0.5;
+  --osd-color: #5ef2ff;
+  --osd-shadow: rgba(94, 242, 255, 0.7);
+  --lcd-bg-on: linear-gradient(180deg, #8ec9bf 0%, #6eb0a5 100%);
+  --lcd-ink-on: #0f2622;
+  --lcd-glow: rgba(126, 206, 194, 0.4);
+}
+
+/* 9. High-Contrast Night Vision */
+body[data-screen="night-vision"] {
+  --crt-filter: grayscale(1) sepia(1) hue-rotate(85deg) saturate(5.2) contrast(1.52) brightness(1.06);
+  --crt-tint-bg: rgba(0, 255, 90, 0.22);
+  --crt-tint-blend: hard-light;
+  --crt-scanline-opacity: 0.38;
+  --crt-scanline-size: 2px;
+  --crt-grille-opacity: 0.14;
+  --crt-vignette-strength: 0.8;
+  --osd-color: #7dff9b;
+  --osd-shadow: rgba(0, 255, 90, 0.9);
+  --lcd-bg-on: linear-gradient(180deg, #52d46e 0%, #32ab4e 100%);
+  --lcd-ink-on: #051f0b;
+  --lcd-glow: rgba(56, 240, 102, 0.55);
+}
+
+/* 10. Faded VHS Tint */
+body[data-screen="faded-vhs"] {
+  --crt-filter: contrast(0.92) saturate(0.76) hue-rotate(-10deg) sepia(0.24) brightness(1.05);
+  --crt-tint-bg: linear-gradient(180deg, rgba(255, 110, 165, 0.1), rgba(80, 180, 255, 0.1));
+  --crt-tint-blend: screen;
+  --crt-scanline-opacity: 0.36;
+  --crt-scanline-size: 3px;
+  --crt-grille-opacity: 0.1;
+  --crt-vignette-strength: 0.62;
+  --osd-color: #9be8ff;
+  --osd-shadow: rgba(255, 110, 180, 0.65);
+  --lcd-bg-on: linear-gradient(180deg, #b5a9c9 0%, #978ab0 100%);
+  --lcd-ink-on: #21192e;
+  --lcd-glow: rgba(182, 164, 214, 0.38);
+}
+
+/* 11. Warm Tungsten */
+body[data-screen="warm-tungsten"] {
+  --crt-filter: sepia(0.32) saturate(1.18) contrast(1.06) brightness(0.98);
+  --crt-tint-bg: rgba(255, 174, 88, 0.12);
+  --crt-tint-blend: soft-light;
+  --crt-scanline-opacity: 0.28;
+  --crt-scanline-size: 3px;
+  --crt-grille-opacity: 0.08;
+  --crt-vignette-strength: 0.6;
+  --osd-color: #ffd38a;
+  --osd-shadow: rgba(255, 184, 84, 0.7);
+  --lcd-bg-on: linear-gradient(180deg, #d8be89 0%, #bfa167 100%);
+  --lcd-ink-on: #29200e;
+  --lcd-glow: rgba(232, 194, 120, 0.4);
+}
+
+/* 12. Raw Clear Glass */
+body[data-screen="raw-glass"] {
+  --crt-filter: none;
+  --crt-tint-bg: transparent;
+  --crt-tint-blend: normal;
+  --crt-scanline-opacity: 0.04;
+  --crt-scanline-size: 3px;
+  --crt-grille-opacity: 0;
+  --crt-vignette-strength: 0.22;
+  --osd-color: #ffffff;
+  --osd-shadow: rgba(0, 0, 0, 0.75);
+  --lcd-bg-on: linear-gradient(180deg, #c2cdc6 0%, #a5b2aa 100%);
+  --lcd-ink-on: #19211d;
+  --lcd-glow: rgba(196, 216, 206, 0.32);
+}
+
+/* 13. Pocket Reflective Matrix (Bonus Dot-Matrix Olive) */
+body[data-screen="pocket-matrix"] {
+  --crt-filter: grayscale(1) sepia(1) hue-rotate(42deg) saturate(1.9) contrast(1.36) brightness(0.94);
+  --crt-tint-bg: rgba(140, 168, 52, 0.18);
+  --crt-tint-blend: multiply;
+  --crt-scanline-opacity: 0.34;
+  --crt-scanline-size: 2px;
+  --crt-grille-opacity: 0.26;
+  --crt-vignette-strength: 0.54;
+  --osd-color: #d6ed79;
+  --osd-shadow: rgba(155, 186, 42, 0.7);
+  --lcd-bg-on: linear-gradient(180deg, #9eb54a 0%, #839936 100%);
+  --lcd-ink-on: #1b2407;
+  --lcd-glow: rgba(164, 192, 68, 0.44);
+}

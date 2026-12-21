@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>POCKET-TV 88 — Handheld Retro YouTube Television</title>
+  <meta name="description" content="POCKET-TV 88: A hyper-realistic late-1980s handheld pocket television PWA powered by the official YouTube IFrame Player API." />
+  <meta name="theme-color" content="#1e2229" id="meta-theme-color" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="POCKET-TV 88" />
+  <meta name="mobile-web-app-capable" content="yes" />
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
+
+  <!-- Retro Industrial & LCD Fonts (graceful offline system fallback) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-chassis="watchman-slate" data-screen="natural-crt" data-power="off" data-band="VHF">
+  <main id="studio-stage" aria-label="POCKET-TV 88 Handheld Television">
+    <div id="device-wrapper">
+      <!-- Telescopic Chrome Antenna Stub -->
+      <div class="antenna-assembly" aria-hidden="true">
+        <div class="antenna-base"></div>
+        <div class="antenna-rod">
+          <div class="antenna-tip"></div>
+        </div>
+      </div>
+
+      <!-- Main Handheld Hardware Chassis -->
+      <section id="pocket-tv" class="chassis" role="application" aria-label="POCKET-TV 88 Hardware Unit">
+        <!-- Surface Noise & Translucent PCB Layer -->
+        <div class="chassis-texture" aria-hidden="true"></div>
+        <div class="chassis-pcb-layer" aria-hidden="true"></div>
+        <div class="chassis-specular" aria-hidden="true"></div>
+
+        <!-- Corner Micro-Screws -->
+        <span class="micro-screw screw-tl" aria-hidden="true"></span>
+        <span class="micro-screw screw-tr" aria-hidden="true"></span>
+        <span class="micro-screw screw-bl" aria-hidden="true"></span>
+        <span class="micro-screw screw-br" aria-hidden="true"></span>
+
+        <!-- Top Nameplate & Status LEDs -->
+        <header class="top-header">
+          <div class="brand-plate">
+            <h1 class="brand-logo">POCKET-TV <span class="brand-year">88</span></h1>
+            <span class="brand-sub">SOLID STATE · VHF/UHF RECEIVER</span>
+          </div>
+          <div class="status-leds" aria-label="Hardware Status Indicators">
+            <div class="led-unit">
+              <span class="led-lens led-power" id="led-power" aria-hidden="true"></span>
+              <span class="led-label">PWR</span>
+            </div>
+            <div class="led-unit">
+              <span class="led-lens led-signal" id="led-signal" aria-hidden="true"></span>
+              <span class="led-label">SIG</span>
+            </div>
+          </div>
+        </header>
+
+        <!-- UPPER SECTION: Recessed CRT/LCD Screen -->
+        <div class="screen-housing">
+          <div class="bezel-outer">
+            <div class="bezel-inner">
+              <div class="crt-viewport" id="crt-viewport" data-aspect="crop">
+                <!-- YouTube IFrame Player Container -->
+                <div class="yt-stage" id="yt-stage">
+                  <div id="yt-player"></div>
+                </div>
+
+                <!-- Powered Off Dark Glass Tube -->
+                <div class="crt-off-screen" id="crt-off-screen">
+                  <div class="crt-off-hint">
+                    <span class="standby-mark">STANDBY</span>
+                    <span class="standby-sub">PRESS POWER TO TUNE</span>
+                  </div>
+                </div>
+
+                <!-- CRT Power Collapse / Bloom Flash -->
+                <div class="crt-beam-flash" id="crt-beam-flash" aria-hidden="true"></div>
+
+                <!-- SMPTE Color Bars / No Signal Fallback -->
+                <div class="crt-no-signal" id="crt-no-signal" hidden>
+                  <div class="smpte-bars" aria-hidden="true">
+                    <div class="smpte-top">
+                      <span class="bar-white"></span>
+                      <span class="bar-yellow"></span>
+                      <span class="bar-cyan"></span>
+                      <span class="bar-green"></span>
+                      <span class="bar-magenta"></span>
+                      <span class="bar-red"></span>
+                      <span class="bar-blue"></span>
+                    </div>
+                    <div class="smpte-mid">
+                      <span class="bar-blue"></span>
+                      <span class="bar-black"></span>
+                      <span class="bar-magenta"></span>
+                      <span class="bar-black"></span>
+                      <span class="bar-cyan"></span>
+                      <span class="bar-black"></span>
+                      <span class="bar-white"></span>
+                    </div>
+                    <div class="smpte-bot">
+                      <span class="bar-navy"></span>
+                      <span class="bar-white"></span>
+                      <span class="bar-purple"></span>
+                      <span class="bar-black"></span>
+                      <span class="bar-pluge"></span>
+                      <span class="bar-black"></span>
+                    </div>
+                  </div>
+                  <div class="no-signal-banner">
+                    <div class="no-signal-title">NO SIGNAL</div>
+                    <div class="no-signal-detail" id="no-signal-detail">RF CARRIER LOST</div>
+                    <div class="no-signal-actions">
+                      <button type="button" class="no-signal-btn" id="btn-skip-signal">NEXT CH ▶</button>
+                      <button type="button" class="no-signal-btn secondary" id="btn-retry-signal">RETRY</button>
+                    </div>
+                    <div class="no-signal-countdown" id="no-signal-countdown"></div>
+                  </div>
+                </div>
+
+                <!-- RF Static Snow & Horizontal-Hold Glitch Canvas -->
+                <canvas id="crt-static-canvas" class="crt-static-canvas" width="320" height="240" aria-hidden="true"></canvas>
+
+                <!-- On-Screen Display (OSD) -->
+                <div class="crt-osd" id="crt-osd" aria-live="polite">
+                  <div class="osd-top-row">
+                    <div class="osd-ch-block">
+                      <span class="osd-band" id="osd-band">VHF</span>
+                      <span class="osd-channel" id="osd-channel">CH 02</span>
+                    </div>
+                    <div class="osd-badges">
+                      <span class="osd-pill" id="osd-live-pill">LIVE SIM</span>
+                      <span class="osd-pill" id="osd-aspect-pill">4:3</span>
+                    </div>
+                  </div>
+                  <div class="osd-title" id="osd-title">SYNTHWAVE FM</div>
+                  <div class="osd-toast" id="osd-toast" hidden></div>
+                  <div class="osd-bottom-row">
+                    <div class="osd-vol-wrap" id="osd-vol-wrap">
+                      <span class="osd-vol-label">VOL</span>
+                      <span class="osd-vol-bars" id="osd-vol-bars">||||||||--</span>
+                    </div>
+                    <span class="osd-freq" id="osd-freq">55.25 MHz</span>
+                  </div>
+                </div>
+
+                <!-- CRT Optical Glass, Scanlines, Vignette & Tilt Specular Reflection -->
+                <div class="crt-glass-overlay" id="crt-glass-overlay" aria-hidden="true">
+                  <div class="crt-phosphor-tint"></div>
+                  <div class="crt-scanlines"></div>
+                  <div class="crt-vignette"></div>
+                  <div class="crt-specular-sheen" id="crt-specular-sheen"></div>
+                </div>
+              </div>
+            </div>
+            <div class="bezel-stamp" aria-hidden="true">
+              <span class="stamp-left">MICRO-CRT 2.7"</span>
+              <span class="stamp-center">HI-CONTRAST MATRIX</span>
+              <span class="stamp-right">AUTO-SYNC</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- MIDDLE SECTION: Speaker Grilles & Monochrome Backlit LCD Strip -->
+        <div class="mid-deck">
+          <div class="speaker-grille" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+
+          <div class="lcd-bezel" aria-label="Channel and Status LCD Readout">
+            <div class="lcd-screen" id="lcd-screen">
+              <div class="lcd-row-top">
+                <span class="lcd-band" id="lcd-band">VHF</span>
+                <span class="lcd-status" id="lcd-status">STBY</span>
+                <span class="lcd-live-dot" id="lcd-live-dot" title="Simulated Live Broadcast">LIVE</span>
+              </div>
+              <div class="lcd-row-mid">
+                <span class="lcd-ch" id="lcd-ch">CH 02</span>
+                <span class="lcd-freq" id="lcd-freq">55.25<small>MHz</small></span>
+              </div>
+              <div class="lcd-row-bot">
+                <span class="lcd-vol-tag">VOL</span>
+                <div class="lcd-vol-segments" id="lcd-vol-segments" aria-label="Volume level">
+                  <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                </div>
+                <span class="lcd-sfx-tag" id="lcd-sfx-tag">SFX</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="speaker-grille" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+
+        <!-- LOWER SECTION: Tactile Hardware Control Deck -->
+        <div class="control-deck">
+          <div class="deck-trim" aria-hidden="true">
+            <span>ELECTRONIC TUNING SYSTEM</span>
+            <span>MODEL PT-88M</span>
+          </div>
+
+          <div class="deck-primary">
+            <!-- Left Hardware Switches Column -->
+            <div class="deck-left-col">
+              <!-- Power Toggle Switch -->
+              <div class="hw-group">
+                <span class="silk-label">POWER</span>
+                <button
+                  type="button"
+                  id="btn-power"
+                  class="hw-power-btn"
+                  aria-pressed="false"
+                  aria-label="Power On or Off"
+                >
+                  <span class="power-cap">
+                    <span class="power-indicator" aria-hidden="true"></span>
+                    <span class="power-symbol" aria-hidden="true">⏻</span>
+                  </span>
+                </button>
+              </div>
+
+              <!-- Band Switch (VHF / UHF) -->
+              <div class="hw-group">
+                <span class="silk-label">BAND</span>
+                <button
+                  type="button"
+                  id="btn-band"
+                  class="hw-band-switch"
+                  aria-label="Toggle VHF and UHF Band"
+                  data-band="VHF"
+                >
+                  <span class="band-opt band-vhf">VHF</span>
+                  <span class="band-track" aria-hidden="true">
+                    <span class="band-thumb"></span>
+                  </span>
+                  <span class="band-opt band-uhf">UHF</span>
+                </button>
+              </div>
+
+              <!-- Volume Rocker / Mini-Wheel -->
+              <div class="hw-group">
+                <span class="silk-label">VOLUME</span>
+                <div class="hw-vol-rocker" role="group" aria-label="Volume Control">
+                  <button type="button" id="btn-vol-down" class="vol-step" aria-label="Volume Down">−</button>
+                  <div class="vol-wheel-groove" id="vol-wheel-groove" title="Drag or scroll for volume" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                  <button type="button" id="btn-vol-up" class="vol-step" aria-label="Volume Up">+</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Signature Knurled Rotary Tuning Dial -->
+            <div class="deck-dial-col">
+              <div class="dial-header">
+                <span class="silk-label">TUNING</span>
+                <span class="silk-sub" id="dial-slot-label">SLOT 1/8</span>
+              </div>
+              <div class="dial-well">
+                <div class="dial-scale-ring" aria-hidden="true">
+                  <span class="tick t0"></span>
+                  <span class="tick t1"></span>
+                  <span class="tick t2"></span>
+                  <span class="tick t3"></span>
+                  <span class="tick t4"></span>
+                  <span class="tick t5"></span>
+                  <span class="tick t6"></span>
+                  <span class="tick t7"></span>
+                </div>
+                <div
+                  id="tuning-dial"
+                  class="knurled-dial"
+                  role="slider"
+                  tabindex="0"
+                  aria-label="Rotary Channel Tuning Dial"
+                  aria-valuemin="1"
+                  aria-valuemax="8"
+                  aria-valuenow="1"
+                >
+                  <div class="dial-knurl-ring" aria-hidden="true"></div>
+                  <div class="dial-face">
+                    <span class="dial-notch" aria-hidden="true"></span>
+                    <span class="dial-dimple" aria-hidden="true"></span>
+                    <span class="dial-center-cap" aria-hidden="true"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Utility Micro-Button Matrix -->
+          <div class="micro-matrix" role="group" aria-label="Television Utility Controls">
+            <button type="button" id="btn-ch-down" class="micro-btn" aria-label="Previous Channel">
+              <span class="micro-cap">CH−</span>
+            </button>
+            <button type="button" id="btn-ch-up" class="micro-btn" aria-label="Next Channel">
+              <span class="micro-cap">CH+</span>
+            </button>
+            <button type="button" id="btn-mute" class="micro-btn" aria-pressed="false" aria-label="Toggle Mute">
+              <span class="micro-dot" aria-hidden="true"></span>
+              <span class="micro-cap">MUTE</span>
+            </button>
+            <button type="button" id="btn-aspect" class="micro-btn" aria-label="Toggle 4:3 Crop or 16:9 Fit">
+              <span class="micro-cap">ASPECT</span>
+            </button>
+            <button type="button" id="btn-osd" class="micro-btn active" aria-pressed="true" aria-label="Toggle On-Screen Display">
+              <span class="micro-dot" aria-hidden="true"></span>
+              <span class="micro-cap">OSD</span>
+            </button>
+            <button type="button" id="btn-audio" class="micro-btn active" aria-pressed="true" aria-label="Toggle Hardware Audio Effects">
+              <span class="micro-dot" aria-hidden="true"></span>
+              <span class="micro-cap">AUDIO</span>
+            </button>
+            <button type="button" id="btn-case" class="micro-btn" aria-label="Cycle Chassis Shell Theme">
+              <span class="micro-cap">CASE</span>
+            </button>
+            <button type="button" id="btn-crt" class="micro-btn" aria-label="Cycle Screen Phosphor Theme">
+              <span class="micro-cap">CRT</span>
+            </button>
+          </div>
+
+          <!-- Hidden Battery Compartment / Tuner Card Release Latch -->
+          <footer class="bottom-latch-bar">
+            <button
+              type="button"
+              id="btn-open-drawer"
+              class="battery-latch"
+              aria-expanded="false"
+              aria-controls="tuner-drawer"
+            >
+              <span class="latch-ribs" aria-hidden="true"></span>
+              <span class="latch-label">▲ TUNER BAY / BATT COMPARTMENT</span>
+              <span class="latch-ribs" aria-hidden="true"></span>
+            </button>
+          </footer>
+        </div>
+
+        <!-- Slide-Out "Battery Compartment / Tuner Card" Drawer -->
+        <aside id="tuner-drawer" class="tuner-drawer" aria-hidden="true" aria-label="Tuner Card and Hardware Settings">
+          <div class="drawer-header">
+            <div class="drawer-title-group">
+              <span class="drawer-badge">SERVICE BAY</span>
+              <h2 class="drawer-title">TUNER CARD &amp; HARDWARE</h2>
+            </div>
+            <button type="button" id="btn-close-drawer" class="drawer-close" aria-label="Close Tuner Bay">✕</button>
+          </div>
+
+          <div class="drawer-tabs" role="tablist">
+            <button type="button" class="drawer-tab active" role="tab" aria-selected="true" data-tab="channels" id="tab-channels">CHANNELS</button>
+            <button type="button" class="drawer-tab" role="tab" aria-selected="false" data-tab="themes" id="tab-themes">SHELL / CRT</button>
+            <button type="button" class="drawer-tab" role="tab" aria-selected="false" data-tab="hardware" id="tab-hardware">SIGNAL / SFX</button>
+          </div>
+
+          <div class="drawer-body">
+            <!-- Tab 1: Channel Tuner Card -->
+            <div class="drawer-panel active" id="panel-channels" role="tabpanel">
+              <div class="drawer-band-bar">
+                <div class="band-pill-group">
+                  <button type="button" class="band-pill active" data-edit-band="VHF" id="edit-band-vhf">VHF BANK</button>
+                  <button type="button" class="band-pill" data-edit-band="UHF" id="edit-band-uhf">UHF BANK</button>
+                </div>
+                <button type="button" class="action-chip" id="btn-add-channel">+ ADD SLOT</button>
+              </div>
+
+              <!-- Add / Edit Form (hidden until active) -->
+              <form id="channel-form" class="channel-form" hidden>
+                <input type="hidden" id="cf-index" value="-1" />
+                <div class="form-row-two">
+                  <label class="field">
+                    <span>CH #</span>
+                    <input type="number" id="cf-number" min="1" max="99" required placeholder="04" />
+                  </label>
+                  <label class="field">
+                    <span>TYPE</span>
+                    <select id="cf-type">
+                      <option value="video">Video / Live ID</option>
+                      <option value="playlist">Playlist ID</option>
+                    </select>
+                  </label>
+                </div>
+                <label class="field">
+                  <span>STATION LABEL</span>
+                  <input type="text" id="cf-name" maxlength="22" required placeholder="SYNTHWAVE FM" />
+                </label>
+                <label class="field">
+                  <span>YOUTUBE ID OR URL</span>
+                  <input type="text" id="cf-source" required placeholder="4xDzrJKXOOY or https://youtu.be/..." />
+                </label>
+                <div class="form-actions">
+                  <button type="submit" class="btn-save">SAVE PRESET</button>
+                  <button type="button" id="btn-cancel-channel" class="btn-cancel">CANCEL</button>
+                </div>
+              </form>
+
+              <ul id="channel-list" class="channel-list"></ul>
+            </div>
+
+            <!-- Tab 2: Direct Chassis & CRT Theme Selectors -->
+            <div class="drawer-panel" id="panel-themes" role="tabpanel" hidden>
+              <div class="theme-section">
+                <div class="theme-section-head">
+                  <h3>CHASSIS SHELL (<span id="chassis-count">14</span>)</h3>
+                  <span class="current-tag" id="current-chassis-label">Watchman Slate</span>
+                </div>
+                <div class="theme-grid" id="chassis-theme-grid"></div>
+              </div>
+
+              <div class="theme-section">
+                <div class="theme-section-head">
+                  <h3>SCREEN PHOSPHOR / GLASS (<span id="screen-count">13</span>)</h3>
+                  <span class="current-tag" id="current-screen-label">Natural Color CRT</span>
+                </div>
+                <div class="theme-grid" id="screen-theme-grid"></div>
+              </div>
+            </div>
+
+            <!-- Tab 3: Signal, Broadcast Sim & Audio Hardware -->
+            <div class="drawer-panel" id="panel-hardware" role="tabpanel" hidden>
+              <div class="setting-row">
+                <div class="setting-copy">
+                  <div class="setting-name">Simulated Live Broadcast</div>
+                  <div class="setting-desc">Join videos mid-stream using a live clock offset when tuning.</div>
+                </div>
+                <label class="hw-toggle">
+                  <input type="checkbox" id="opt-live-sim" checked />
+                  <span class="hw-toggle-slider"></span>
+                </label>
+              </div>
+
+              <div class="setting-row">
+                <div class="setting-copy">
+                  <div class="setting-name">Auto-Skip Blocked Signal</div>
+                  <div class="setting-desc">Automatically tune to the next channel if a video blocks embedding.</div>
+                </div>
+                <label class="hw-toggle">
+                  <input type="checkbox" id="opt-auto-skip" />
+                  <span class="hw-toggle-slider"></span>
+                </label>
+              </div>
+
+              <div class="setting-row">
+                <div class="setting-copy">
+                  <div class="setting-name">CRT Flyback Hum</div>
+                  <div class="setting-desc">Subtle warm cathode hum while powered on (off by default on mobile).</div>
+                </div>
+                <label class="hw-toggle">
+                  <input type="checkbox" id="opt-flyback-hum" />
+                  <span class="hw-toggle-slider"></span>
+                </label>
+              </div>
+
+              <div class="setting-row">
+                <div class="setting-copy">
+                  <div class="setting-name">Motion Glass Tilt Sheen</div>
+                  <div class="setting-desc">Enable gyroscope reflections on supported iOS/Android devices.</div>
+                </div>
+                <button type="button" id="btn-enable-gyro" class="action-chip">ENABLE</button>
+              </div>
+
+              <div class="setting-divider"></div>
+
+              <div class="battery-footer-specs">
+                <div class="battery-cells" aria-hidden="true">
+                  <div class="aa-cell"><span>AA 1.5V</span></div>
+                  <div class="aa-cell"><span>AA 1.5V</span></div>
+                  <div class="aa-cell"><span>AA 1.5V</span></div>
+                  <div class="aa-cell"><span>AA 1.5V</span></div>
+                </div>
+                <button type="button" id="btn-reset-factory" class="btn-danger-outline">FACTORY RESET PRESETS</button>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/channels.js"></script>
+  <script src="js/themes.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
